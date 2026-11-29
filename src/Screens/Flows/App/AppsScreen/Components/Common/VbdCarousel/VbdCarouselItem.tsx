@@ -21,7 +21,7 @@ export const VbdCarouselItem = ({ app, onPressItem }: VbdCarouselItemProps) => {
 
     const bannerUri = useMemo(() => {
         const uri = app.ve_world?.featured_image ?? app.ve_world?.banner
-        return uri ? URIUtils.convertUriToUrl(uri) : undefined
+        return URIUtils.convertUriToUrlSafe(uri)
     }, [app])
 
     const iconUri = useAppLogo({ app, size: 24 })

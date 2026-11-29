@@ -132,7 +132,7 @@ const VbdCarouselBottomSheetContent = ({
 
     const bannerUri = useMemo(() => {
         const uri = selectedApp.ve_world?.featured_image ?? selectedApp.ve_world?.banner
-        return uri ? URIUtils.convertUriToUrl(uri) : undefined
+        return URIUtils.convertUriToUrlSafe(uri)
     }, [selectedApp])
 
     const iconUri = useAppLogo({ app: selectedApp, size: 24 })

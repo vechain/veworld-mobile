@@ -118,6 +118,22 @@ const convertUriToUrl = (uri: string) => {
     }
 }
 
+/**
+ * Same as {@link convertUriToUrl} but never throws.
+ * Remote metadata (e.g. a VeBetterDAO app logo) can be empty or malformed, and a throw during render
+ * crashes the whole screen.
+ * @param uri URI to convert
+ * @returns the converted URL, or `undefined` if the URI is missing or invalid
+ */
+const convertUriToUrlSafe = (uri?: string | null): string | undefined => {
+    if (!uri) return undefined
+    try {
+        return convertUriToUrl(uri)
+    } catch {
+        return undefined
+    }
+}
+
 function parseUrl(url: string) {
     const trimmedUrl = url.trim()
     if (isHttps(trimmedUrl)) return `https://${trimmedUrl.slice(8)}`
@@ -223,6 +239,7 @@ export default {
     toNodeBeatWebsocketUrl,
     isValid,
     convertUriToUrl,
+    convertUriToUrlSafe,
     isValidBrowserUrl,
     decodeUrl_HACK,
     getHostName,

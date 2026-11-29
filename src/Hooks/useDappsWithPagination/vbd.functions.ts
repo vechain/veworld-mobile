@@ -34,6 +34,6 @@ export const mapVBDDappToDiscoveryDapp = (dapp: VbdDApp): DiscoveryDApp => {
         isVeWorldSupported: true,
         veBetterDaoId: dapp.id,
         tags: ["__vebetterdao__internal"],
-        iconUri: URIUtils.convertUriToUrl(dapp.logo),
+        iconUri: URIUtils.convertUriToUrlSafe(dapp.logo),
     }
 }
