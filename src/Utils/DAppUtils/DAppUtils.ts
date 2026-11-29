@@ -162,20 +162,13 @@ const generateFaviconUrl = (url: string, { size = 48 }: { size?: number } = {}) 
     return generatedUrl.href
 }
 
-/**
- * Same as {@link generateFaviconUrl} but never throws.
- * Remote metadata (e.g. a VeBetterDAO app `external_url`) can be missing or unparseable (e.g. "vechain.org"),
- * and a throw during render crashes the whole screen.
- * @returns the favicon URL, or the generic favicon if the app URL cannot be parsed
- */
+/** Like {@link generateFaviconUrl}, but returns the generic icon instead of throwing. */
 const generateFaviconUrlSafe = (url: string | undefined, opts: { size?: number } = {}) => {
     if (url) {
         try {
-            // Non-HTTP(S) URLs such as "vechain.org:443" parse but have an opaque ("null") origin
+            // e.g. "vechain.org:443" parses but has an opaque origin
             if (new URL(url).origin !== "null") return generateFaviconUrl(url, opts)
-        } catch {
-            // fall through to the generic icon
-        }
+        } catch {}
     }
     return process.env.REACT_APP_GOOGLE_FAVICON_URL!
 }

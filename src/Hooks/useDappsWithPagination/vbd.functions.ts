@@ -23,11 +23,7 @@ export const fetchVBDMetadata = (dapp: VeBetterDaoDapp) => {
     })
 }
 
-/**
- * Map a VeBetterDAO app to a Discovery dApp.
- * @returns the mapped dApp, or `undefined` if its `external_url` cannot be parsed (on-chain metadata is not validated),
- * so callers can skip that entry and keep the other apps visible
- */
+/** Returns `undefined` for an unusable `external_url` so callers can skip that app. */
 export const mapVBDDappToDiscoveryDapp = (dapp: VbdDApp): DiscoveryDApp | undefined => {
     let href: string
     try {
@@ -35,7 +31,7 @@ export const mapVBDDappToDiscoveryDapp = (dapp: VbdDApp): DiscoveryDApp | undefi
     } catch {
         return undefined
     }
-    // Non-HTTP(S) URLs such as "vechain.org:443" parse but have an opaque ("null") origin
+    // e.g. "vechain.org:443" parses but has an opaque origin
     if (href === "null") return undefined
     return {
         name: dapp.name,

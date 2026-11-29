@@ -23,8 +23,7 @@ export const useDynamicAppLogo = ({ size = 64 }: Args = {}) => {
         ({ app }: FnArgs) => {
             if (!app) return process.env.REACT_APP_GOOGLE_FAVICON_URL!
             if ("external_url" in app) {
-                //It's a VBD app. The logo comes from on-chain metadata and can be empty/invalid:
-                //fall back to the dApp favicon (generic icon if none) instead of throwing
+                //VBD app: on-chain logo can be empty/invalid, so fall back instead of throwing
                 return (
                     URIUtils.convertUriToUrlSafe(app.logo) ??
                     DAppUtils.generateFaviconUrlSafe(app.external_url, { size })
