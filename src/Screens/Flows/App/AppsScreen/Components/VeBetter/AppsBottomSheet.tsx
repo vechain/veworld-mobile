@@ -64,7 +64,7 @@ const AppListItem = React.memo(
         const allCategories = useCategories()
 
         const logoUrl = useMemo(() => {
-            return URIUtils.convertUriToUrlSafe(dapp.logo) ?? DAppUtils.generateFaviconUrl(dapp.external_url)
+            return URIUtils.convertUriToUrlSafe(dapp.logo) ?? DAppUtils.generateFaviconUrlSafe(dapp.external_url)
         }, [dapp.logo, dapp.external_url])
 
         const handleOpen = useCallback(async () => {

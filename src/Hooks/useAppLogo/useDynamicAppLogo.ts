@@ -26,7 +26,8 @@ export const useDynamicAppLogo = ({ size = 64 }: Args = {}) => {
                 //It's a VBD app. The logo comes from on-chain metadata and can be empty/invalid:
                 //fall back to the dApp favicon (generic icon if none) instead of throwing
                 return (
-                    URIUtils.convertUriToUrlSafe(app.logo) ?? DAppUtils.generateFaviconUrl(app.external_url, { size })
+                    URIUtils.convertUriToUrlSafe(app.logo) ??
+                    DAppUtils.generateFaviconUrlSafe(app.external_url, { size })
                 )
             }
             if (app.veBetterDaoId) {

@@ -231,6 +231,42 @@ describe("URIUtils", () => {
         })
     })
 
+    describe("convertUriToUrlSafe", () => {
+        it("should return undefined for a missing or empty URI", () => {
+            expect(URIUtils.convertUriToUrlSafe(undefined)).toBeUndefined()
+            expect(URIUtils.convertUriToUrlSafe(null)).toBeUndefined()
+            expect(URIUtils.convertUriToUrlSafe("")).toBeUndefined()
+        })
+
+        it("should return undefined instead of throwing for an invalid URI", () => {
+            expect(URIUtils.convertUriToUrlSafe("not-a-uri")).toBeUndefined()
+            expect(URIUtils.convertUriToUrlSafe("ipfs://QmZ1YXJzZS5jb20.com")).toBeUndefined()
+        })
+
+        it("should return undefined for an HTTP(S) URL without a valid host", () => {
+            expect(URIUtils.convertUriToUrlSafe("https://")).toBeUndefined()
+            expect(URIUtils.convertUriToUrlSafe("http://")).toBeUndefined()
+            expect(URIUtils.convertUriToUrlSafe("https:// ")).toBeUndefined()
+        })
+
+        it("should keep converting valid HTTPS, IPFS, Arweave and data URIs", () => {
+            const dataUri = "data:image/png;base64,iVBORw0KGgo"
+            expect(URIUtils.convertUriToUrlSafe("https://logo.vechain.org/a.png")).toBe(
+                "https://logo.vechain.org/a.png",
+            )
+            expect(URIUtils.convertUriToUrlSafe("ipfs://QmZ1YXJzZS5jb20")).toBe(
+                "https://api.gateway-proxy.vechain.org/ipfs/QmZ1YXJzZS5jb20",
+            )
+            expect(URIUtils.convertUriToUrlSafe("ar://QmZ1YXJzZS5jb20")).toBe("https://arweave.net/QmZ1YXJzZS5jb20")
+            expect(URIUtils.convertUriToUrlSafe(dataUri)).toBe(dataUri)
+        })
+
+        it("should leave the strict converter unchanged", () => {
+            expect(URIUtils.convertUriToUrl("https://")).toBe("https://")
+            expect(() => URIUtils.convertUriToUrl("")).toThrow("Invalid URI ")
+        })
+    })
+
     describe("isValidBrowserUrl", function () {
         beforeEach(() => {
             mockedAxios.get.mockClear()

@@ -163,6 +163,24 @@ const generateFaviconUrl = (url: string, { size = 48 }: { size?: number } = {}) 
 }
 
 /**
+ * Same as {@link generateFaviconUrl} but never throws.
+ * Remote metadata (e.g. a VeBetterDAO app `external_url`) can be missing or unparseable (e.g. "vechain.org"),
+ * and a throw during render crashes the whole screen.
+ * @returns the favicon URL, or the generic favicon if the app URL cannot be parsed
+ */
+const generateFaviconUrlSafe = (url: string | undefined, opts: { size?: number } = {}) => {
+    if (url) {
+        try {
+            // Non-HTTP(S) URLs such as "vechain.org:443" parse but have an opaque ("null") origin
+            if (new URL(url).origin !== "null") return generateFaviconUrl(url, opts)
+        } catch {
+            // fall through to the generic icon
+        }
+    }
+    return process.env.REACT_APP_GOOGLE_FAVICON_URL!
+}
+
+/**
  * Encrypt the payload with the shared secret of the session
  * @param payload - JSON stringified payload
  * @returns The nonce and encrypted payload
@@ -375,6 +393,7 @@ export const DAppUtils = {
     getAppHubIconUrl,
     isValidSignedDataMessage,
     generateFaviconUrl,
+    generateFaviconUrlSafe,
     isValidSignedData,
     parseTransactionRequest,
     parseTypedDataRequest,

@@ -129,6 +129,51 @@ describe("useDynamicAppLogo", () => {
             "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&size=64&url=https%3A%2F%2Fvechain.org",
         )
     })
+    it("should return the generic icon when a VBD app has an empty logo and an invalid external_url", () => {
+        ;(useVeBetterDaoDapps as jest.Mock).mockReturnValue({})
+        const { result } = renderHook(() => useDynamicAppLogo({}), {
+            wrapper: TestWrapper,
+        })
+
+        expect(
+            result.current({
+                app: {
+                    name: "TEST APP",
+                    description: "TEST DESC",
+                    external_url: "vechain.org",
+                    logo: "",
+                    banner: "",
+                    screenshots: [],
+                    social_urls: [],
+                    app_urls: [],
+                },
+            }),
+        ).toBe(process.env.REACT_APP_GOOGLE_FAVICON_URL)
+    })
+    it("should fall back to the favicon when a VBD app has a hostless HTTPS logo", () => {
+        ;(useVeBetterDaoDapps as jest.Mock).mockReturnValue({})
+        const { result } = renderHook(() => useDynamicAppLogo({}), {
+            wrapper: TestWrapper,
+        })
+
+        expect(
+            result.current({
+                app: {
+                    name: "TEST APP",
+                    description: "TEST DESC",
+                    external_url: "https://vechain.org",
+                    logo: "https://",
+                    banner: "",
+                    screenshots: [],
+                    social_urls: [],
+                    app_urls: [],
+                },
+            }),
+        ).toBe(
+            // eslint-disable-next-line max-len
+            "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&size=64&url=https%3A%2F%2Fvechain.org",
+        )
+    })
     it("should skip an empty VBD logo for a Discovery dApp with a VBD id and use the next fallback", () => {
         ;(useVeBetterDaoDapps as jest.Mock).mockReturnValue({
             data: [{ name: "TEST APP", external_url: "https://vechain.org", logo: "", id: "0x0" }],

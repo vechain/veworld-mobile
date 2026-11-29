@@ -38,6 +38,26 @@ describe("VBD functions", () => {
             iconUri: URIUtils.convertUriToUrl(dapp.logo),
         })
     })
+    it("should not throw and fall back to no iconUri when the logo is empty or hostless", () => {
+        expect(mapVBDDappToDiscoveryDapp(buildDapp({ logo: "" }))?.iconUri).toBeUndefined()
+        expect(mapVBDDappToDiscoveryDapp(buildDapp({ logo: "https://" }))?.iconUri).toBeUndefined()
+    })
+    it.each(["", "vechain.org", "vechain.org:443"])(
+        "should return undefined instead of throwing when external_url is %p",
+        external_url => {
+            expect(mapVBDDappToDiscoveryDapp(buildDapp({ external_url }))).toBeUndefined()
+        },
+    )
+    it("should keep the valid apps of a page that also contains an app with an unusable destination", () => {
+        const page = [
+            buildDapp({ id: "VALID", external_url: "https://vechain.org/app" }),
+            buildDapp({ id: "BROKEN", external_url: "vechain.org", logo: "" }),
+        ]
+        const result = page.map(mapVBDDappToDiscoveryDapp).filter(dapp => dapp !== undefined)
+
+        expect(result).toHaveLength(1)
+        expect(result[0]).toMatchObject({ veBetterDaoId: "VALID", href: "https://vechain.org" })
+    })
     it("should sort VBD dapps by alphabetic_asc correctly", async () => {
         const dapp1 = buildDapp({ name: "A" })
         const dapp2 = buildDapp({ name: "b" })

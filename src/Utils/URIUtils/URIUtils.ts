@@ -123,12 +123,16 @@ const convertUriToUrl = (uri: string) => {
  * Remote metadata (e.g. a VeBetterDAO app logo) can be empty or malformed, and a throw during render
  * crashes the whole screen.
  * @param uri URI to convert
- * @returns the converted URL, or `undefined` if the URI is missing or invalid
+ * @returns the converted URL, or `undefined` if the URI is missing, invalid, or an HTTP(S) URL without a valid host
  */
 const convertUriToUrlSafe = (uri?: string | null): string | undefined => {
     if (!uri) return undefined
     try {
-        return convertUriToUrl(uri)
+        const url = convertUriToUrl(uri)
+        // convertUriToUrl passes HTTP(S) URIs through unchanged, so "https://" would come back as-is.
+        // Reject HTTP(S) URLs without a valid host so callers can use their fallback instead.
+        if (/^https?:/i.test(url.trim()) && !new URL(url.trim()).hostname) return undefined
+        return url
     } catch {
         return undefined
     }
