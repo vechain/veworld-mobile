@@ -1,7 +1,8 @@
 import React from "react"
-import { Modal, ModalProps } from "react-native"
+import { ModalProps } from "react-native"
 import { BaseSafeArea } from "./BaseSafeArea/BaseSafeArea"
 import { BaseView } from "./BaseView"
+import { Modal } from "./Modal"
 import { SafeAreaProvider } from "react-native-safe-area-context"
 
 export interface IBaseModal extends ModalProps {

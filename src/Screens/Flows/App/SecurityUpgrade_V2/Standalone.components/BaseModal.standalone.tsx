@@ -1,6 +1,6 @@
 import React, { memo, useMemo } from "react"
-import { Modal, ModalProps } from "react-native"
-import { BaseView } from "~Components"
+import { ModalProps } from "react-native"
+import { BaseView, Modal } from "~Components"
 import { isSmallScreen } from "~Constants"
 import { useTheme } from "~Hooks"
 
