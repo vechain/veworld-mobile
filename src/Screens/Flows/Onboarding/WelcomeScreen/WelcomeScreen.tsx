@@ -1,6 +1,6 @@
 import { useFocusEffect, useNavigation } from "@react-navigation/native"
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { ImageBackground, Linking, Modal, StyleSheet, View } from "react-native"
+import { ImageBackground, Linking, StyleSheet, View } from "react-native"
 import DropShadow from "react-native-drop-shadow"
 import LinearGradient from "react-native-linear-gradient"
 import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated"
@@ -15,6 +15,7 @@ import {
     CreatePasswordModal,
     ImportWalletBottomSheet,
     Layout,
+    Modal,
     SelectLanguageBottomSheet,
 } from "~Components"
 import { AnalyticsEvent, COLORS, DerivationPath, isSmallScreen, SCREEN_HEIGHT, SCREEN_WIDTH } from "~Constants"

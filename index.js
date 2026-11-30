@@ -188,40 +188,38 @@ const Main = () => {
 
     if (!fontsLoaded) return
     return (
-        <GestureHandlerRootView style={{ flex: 1 }}>
-            <KeyboardProvider>
-                <ConnexContextProvider>
-                    <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
-                        <FeatureFlagsProvider>
-                            <FeatureFlaggedSmartWallet nodeUrl={nodeUrl} networkType={networkType}>
-                                <ReceiptProcessorProvider>
-                                    <FeedbackProvider>
-                                        <NavigationProvider>
-                                            <InteractionProvider>
-                                                <DeepLinksProvider>
-                                                    <WalletConnectContextProvider>
-                                                        <BottomSheetModalProvider>
-                                                            <InAppBrowserProvider>
-                                                                <NotificationsProvider>
-                                                                    <DeviceProvider>
-                                                                        <EntryPoint />
-                                                                    </DeviceProvider>
-                                                                </NotificationsProvider>
-                                                            </InAppBrowserProvider>
-                                                        </BottomSheetModalProvider>
-                                                    </WalletConnectContextProvider>
-                                                </DeepLinksProvider>
-                                            </InteractionProvider>
-                                        </NavigationProvider>
-                                        <BaseToast />
-                                    </FeedbackProvider>
-                                </ReceiptProcessorProvider>
-                            </FeatureFlaggedSmartWallet>
-                        </FeatureFlagsProvider>
-                    </PersistQueryClientProvider>
-                </ConnexContextProvider>
-            </KeyboardProvider>
-        </GestureHandlerRootView>
+        <KeyboardProvider>
+            <ConnexContextProvider>
+                <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
+                    <FeatureFlagsProvider>
+                        <FeatureFlaggedSmartWallet nodeUrl={nodeUrl} networkType={networkType}>
+                            <ReceiptProcessorProvider>
+                                <FeedbackProvider>
+                                    <NavigationProvider>
+                                        <InteractionProvider>
+                                            <DeepLinksProvider>
+                                                <WalletConnectContextProvider>
+                                                    <BottomSheetModalProvider>
+                                                        <InAppBrowserProvider>
+                                                            <NotificationsProvider>
+                                                                <DeviceProvider>
+                                                                    <EntryPoint />
+                                                                </DeviceProvider>
+                                                            </NotificationsProvider>
+                                                        </InAppBrowserProvider>
+                                                    </BottomSheetModalProvider>
+                                                </WalletConnectContextProvider>
+                                            </DeepLinksProvider>
+                                        </InteractionProvider>
+                                    </NavigationProvider>
+                                    <BaseToast />
+                                </FeedbackProvider>
+                            </ReceiptProcessorProvider>
+                        </FeatureFlaggedSmartWallet>
+                    </FeatureFlagsProvider>
+                </PersistQueryClientProvider>
+            </ConnexContextProvider>
+        </KeyboardProvider>
     )
 }
 
@@ -352,17 +350,19 @@ const SentryInitialedMain = () => {
 
 const ReduxWrappedMain = () => {
     return (
-        <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-            <TranslationProvider>
-                <PersistedThemeProvider>
-                    <ApplicationSecurityProvider>
-                        <StoreContextProvider>
-                            <SentryInitialedMain />
-                        </StoreContextProvider>
-                    </ApplicationSecurityProvider>
-                </PersistedThemeProvider>
-            </TranslationProvider>
-        </SafeAreaProvider>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+            <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+                <TranslationProvider>
+                    <PersistedThemeProvider>
+                        <ApplicationSecurityProvider>
+                            <StoreContextProvider>
+                                <SentryInitialedMain />
+                            </StoreContextProvider>
+                        </ApplicationSecurityProvider>
+                    </PersistedThemeProvider>
+                </TranslationProvider>
+            </SafeAreaProvider>
+        </GestureHandlerRootView>
     )
 }
 

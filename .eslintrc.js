@@ -38,6 +38,14 @@ module.exports = {
                                 "These drop taps inside Reanimated transforms on iOS. Use TouchableOpacity from " +
                                 "~Components or Pressable from react-native-gesture-handler.",
                         })),
+                        patterns: [
+                            {
+                                group: ["react-native"],
+                                importNames: ["Modal"],
+                                message:
+                                    "Gesture Handler touchables are dead inside it on Android. Use Modal from ~Components.",
+                            },
+                        ],
                     },
                 ],
             },
