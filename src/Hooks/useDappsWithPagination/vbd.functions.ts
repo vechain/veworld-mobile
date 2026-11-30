@@ -23,10 +23,19 @@ export const fetchVBDMetadata = (dapp: VeBetterDaoDapp) => {
     })
 }
 
-export const mapVBDDappToDiscoveryDapp = (dapp: VbdDApp): DiscoveryDApp => {
+/** Returns `undefined` for an unusable `external_url` so callers can skip that app. */
+export const mapVBDDappToDiscoveryDapp = (dapp: VbdDApp): DiscoveryDApp | undefined => {
+    let href: string
+    try {
+        href = new URL(dapp.external_url).origin
+    } catch {
+        return undefined
+    }
+    // e.g. "vechain.org:443" parses but has an opaque origin
+    if (href === "null") return undefined
     return {
         name: dapp.name,
-        href: new URL(dapp.external_url).origin,
+        href,
         desc: dapp.description,
         createAt: new Date(dapp.createdAtTimestamp).getTime(),
         isCustom: false,
@@ -34,6 +43,6 @@ export const mapVBDDappToDiscoveryDapp = (dapp: VbdDApp): DiscoveryDApp => {
         isVeWorldSupported: true,
         veBetterDaoId: dapp.id,
         tags: ["__vebetterdao__internal"],
-        iconUri: URIUtils.convertUriToUrl(dapp.logo),
+        iconUri: URIUtils.convertUriToUrlSafe(dapp.logo),
     }
 }

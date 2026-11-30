@@ -23,12 +23,16 @@ export const useDynamicAppLogo = ({ size = 64 }: Args = {}) => {
         ({ app }: FnArgs) => {
             if (!app) return process.env.REACT_APP_GOOGLE_FAVICON_URL!
             if ("external_url" in app) {
-                //It's a VBD app
-                return URIUtils.convertUriToUrl(app.logo)
+                //VBD app: on-chain logo can be empty/invalid, so fall back instead of throwing
+                return (
+                    URIUtils.convertUriToUrlSafe(app.logo) ??
+                    DAppUtils.generateFaviconUrlSafe(app.external_url, { size })
+                )
             }
             if (app.veBetterDaoId) {
                 const foundVbdApp = vbdApps?.find(vbd => vbd.id === app.veBetterDaoId)
-                if (foundVbdApp) return URIUtils.convertUriToUrl(foundVbdApp.logo)
+                const vbdLogo = foundVbdApp && URIUtils.convertUriToUrlSafe(foundVbdApp.logo)
+                if (vbdLogo) return vbdLogo
             }
             //IconURI takes precedence, since it could contain a cache bust query parameter that updates the cache on Android.
             if (app.iconUri) return app.iconUri

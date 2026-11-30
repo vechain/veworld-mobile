@@ -242,6 +242,25 @@ describe("DAppUtils", () => {
         })
     })
 
+    describe("generateFaviconUrlSafe", () => {
+        const genericIcon =
+            "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=32&&url="
+        beforeEach(() => {
+            process.env.REACT_APP_GOOGLE_FAVICON_URL = genericIcon
+        })
+        it("should match generateFaviconUrl for a valid url", () => {
+            expect(DAppUtils.generateFaviconUrlSafe("https://vechain.org", { size: 64 })).toBe(
+                DAppUtils.generateFaviconUrl("https://vechain.org", { size: 64 }),
+            )
+        })
+        it.each([undefined, "", "vechain.org", "vechain.org:443", "https://"])(
+            "should return the generic icon instead of throwing for %p",
+            url => {
+                expect(DAppUtils.generateFaviconUrlSafe(url)).toBe(genericIcon)
+            },
+        )
+    })
+
     describe("encryptPayload", () => {
         it("should return a valid encrypted payload", () => {
             jest.spyOn(nacl, "randomBytes").mockReturnValue(

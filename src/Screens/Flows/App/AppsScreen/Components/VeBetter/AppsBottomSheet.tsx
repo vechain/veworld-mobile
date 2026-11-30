@@ -18,7 +18,7 @@ import { FetchAppOverviewResponse } from "~Networking/API/Types"
 import { CategoryFilters, RowDetails, RowExpandableDetails } from "~Screens/Flows/App/AppsScreen/Components"
 import { useCategories, useCategoryFiltering } from "~Screens/Flows/App/AppsScreen/Components/VeBetter/Hooks"
 import { useDAppActions } from "~Screens/Flows/App/AppsScreen/Hooks"
-import { URIUtils } from "~Utils"
+import { DAppUtils, URIUtils } from "~Utils"
 
 type X2EAppsListProps = {
     apps: VbdDApp[]
@@ -64,8 +64,8 @@ const AppListItem = React.memo(
         const allCategories = useCategories()
 
         const logoUrl = useMemo(() => {
-            return URIUtils.convertUriToUrl(dapp.logo)
-        }, [dapp.logo])
+            return URIUtils.convertUriToUrlSafe(dapp.logo) ?? DAppUtils.generateFaviconUrlSafe(dapp.external_url)
+        }, [dapp.logo, dapp.external_url])
 
         const handleOpen = useCallback(async () => {
             const discoveryDApp = {

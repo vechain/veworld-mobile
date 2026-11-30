@@ -118,6 +118,19 @@ const convertUriToUrl = (uri: string) => {
     }
 }
 
+/** Like {@link convertUriToUrl}, but returns `undefined` for a missing, invalid or hostless URI. */
+const convertUriToUrlSafe = (uri?: string | null): string | undefined => {
+    if (!uri) return undefined
+    try {
+        const url = convertUriToUrl(uri)
+        // convertUriToUrl passes "https://" through unchanged
+        if (/^https?:/i.test(url.trim()) && !new URL(url.trim()).hostname) return undefined
+        return url
+    } catch {
+        return undefined
+    }
+}
+
 function parseUrl(url: string) {
     const trimmedUrl = url.trim()
     if (isHttps(trimmedUrl)) return `https://${trimmedUrl.slice(8)}`
@@ -223,6 +236,7 @@ export default {
     toNodeBeatWebsocketUrl,
     isValid,
     convertUriToUrl,
+    convertUriToUrlSafe,
     isValidBrowserUrl,
     decodeUrl_HACK,
     getHostName,

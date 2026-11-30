@@ -162,6 +162,17 @@ const generateFaviconUrl = (url: string, { size = 48 }: { size?: number } = {}) 
     return generatedUrl.href
 }
 
+/** Like {@link generateFaviconUrl}, but returns the generic icon instead of throwing. */
+const generateFaviconUrlSafe = (url: string | undefined, opts: { size?: number } = {}) => {
+    if (url) {
+        try {
+            // e.g. "vechain.org:443" parses but has an opaque origin
+            if (new URL(url).origin !== "null") return generateFaviconUrl(url, opts)
+        } catch {}
+    }
+    return process.env.REACT_APP_GOOGLE_FAVICON_URL!
+}
+
 /**
  * Encrypt the payload with the shared secret of the session
  * @param payload - JSON stringified payload
@@ -375,6 +386,7 @@ export const DAppUtils = {
     getAppHubIconUrl,
     isValidSignedDataMessage,
     generateFaviconUrl,
+    generateFaviconUrlSafe,
     isValidSignedData,
     parseTransactionRequest,
     parseTypedDataRequest,
