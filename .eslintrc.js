@@ -1,3 +1,9 @@
+const touchables = ["TouchableOpacity", "TouchableHighlight", "TouchableWithoutFeedback", "Pressable"]
+const touchablesMessage =
+    "Touchables drop taps inside Reanimated transforms on iOS; use TouchableOpacity from ~Components or " +
+    "Pressable from react-native-gesture-handler."
+const modalMessage = "Modal hides Gesture Handler touches on Android; use Modal from ~Components."
+
 module.exports = {
     root: true,
     extends: ["@react-native/eslint-config", "plugin:prettier/recommended"],
@@ -26,25 +32,13 @@ module.exports = {
                 "no-restricted-imports": [
                     "error",
                     {
-                        paths: ["react-native", "@gorhom/bottom-sheet"].map(name => ({
-                            name,
-                            importNames: [
-                                "TouchableOpacity",
-                                "TouchableHighlight",
-                                "TouchableWithoutFeedback",
-                                "Pressable",
-                            ],
-                            message:
-                                "These drop taps inside Reanimated transforms on iOS. Use TouchableOpacity from " +
-                                "~Components or Pressable from react-native-gesture-handler.",
-                        })),
-                        patterns: [
+                        paths: [
                             {
-                                group: ["react-native"],
-                                importNames: ["Modal"],
-                                message:
-                                    "Gesture Handler touchables are dead inside it on Android. Use Modal from ~Components.",
+                                name: "react-native",
+                                importNames: [...touchables, "Modal"],
+                                message: `${touchablesMessage} ${modalMessage}`,
                             },
+                            { name: "@gorhom/bottom-sheet", importNames: touchables, message: touchablesMessage },
                         ],
                     },
                 ],
