@@ -1,14 +1,28 @@
 import { createStackNavigator } from "@react-navigation/stack"
 import { default as React } from "react"
-import { Activity, Device, FungibleToken, TransactionOutcomes } from "~Model"
+import {
+    Activity,
+    CloudKitWallet,
+    ConnectedLedgerDevice,
+    Device,
+    DriveWallet,
+    FungibleToken,
+    TransactionOutcomes,
+} from "~Model"
 import { Routes } from "~Navigation/Enums"
 import { slideFadeInTransition, TRANSITION_SPECS } from "~Navigation/Transitions"
 import {
     ActivityDetailsScreen,
     ActivityScreen,
     ChangeNetworkScreen,
+    EnableAdditionalSettings,
+    ImportFromCloudScreen,
+    ImportLocalWallet,
+    ImportMnemonicBackupPasswordScreen,
     InAppBrowser,
     PrivacyScreen,
+    SelectLedgerAccounts,
+    SelectLedgerDevice,
     TabsManagerScreen,
     WalletDetailScreen,
     WalletManagementScreen,
@@ -52,6 +66,20 @@ export type HistoryStackParamList = {
     [Routes.APPS_SEARCH]: undefined
     [Routes.WALLET_MANAGEMENT]: undefined
     [Routes.WALLET_DETAILS]: { device: Device }
+    [Routes.IMPORT_MNEMONIC]: undefined
+    [Routes.IMPORT_HW_LEDGER_SELECT_DEVICE]: undefined
+    [Routes.IMPORT_HW_LEDGER_ENABLE_ADDITIONAL_SETTINGS]: {
+        device: ConnectedLedgerDevice
+    }
+    [Routes.IMPORT_HW_LEDGER_SELECT_ACCOUNTS]: {
+        device: ConnectedLedgerDevice
+    }
+    [Routes.IMPORT_FROM_CLOUD]: {
+        wallets: CloudKitWallet[] | DriveWallet[]
+    }
+    [Routes.IMPORT_MNEMONIC_BACKUP_PASSWORD]: {
+        wallet: CloudKitWallet | DriveWallet
+    }
     [Routes.SETTINGS_PRIVACY]: undefined
     [Routes.SETTINGS_NETWORK]: undefined
 }
@@ -112,6 +140,32 @@ export const HistoryStack = () => {
                 options={{ headerShown: false }}
             />
             <Screen name={Routes.WALLET_DETAILS} component={WalletDetailScreen} options={{ headerShown: false }} />
+            <Screen name={Routes.IMPORT_MNEMONIC} component={ImportLocalWallet} options={{ headerShown: false }} />
+            <Screen
+                name={Routes.IMPORT_HW_LEDGER_SELECT_DEVICE}
+                component={SelectLedgerDevice}
+                options={{ headerShown: false }}
+            />
+            <Screen
+                name={Routes.IMPORT_HW_LEDGER_ENABLE_ADDITIONAL_SETTINGS}
+                component={EnableAdditionalSettings}
+                options={{ headerShown: false }}
+            />
+            <Screen
+                name={Routes.IMPORT_HW_LEDGER_SELECT_ACCOUNTS}
+                component={SelectLedgerAccounts}
+                options={{ headerShown: false }}
+            />
+            <Screen
+                name={Routes.IMPORT_FROM_CLOUD}
+                component={ImportFromCloudScreen}
+                options={{ headerShown: false }}
+            />
+            <Screen
+                name={Routes.IMPORT_MNEMONIC_BACKUP_PASSWORD}
+                component={ImportMnemonicBackupPasswordScreen}
+                options={{ headerShown: false }}
+            />
             <Screen name={Routes.SETTINGS_PRIVACY} component={PrivacyScreen} options={{ headerShown: false }} />
             <Screen name={Routes.SETTINGS_NETWORK} component={ChangeNetworkScreen} options={{ headerShown: false }} />
         </Navigator>
