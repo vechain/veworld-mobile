@@ -1,5 +1,6 @@
 import React from "react"
-import { StyleSheet } from "react-native"
+// eslint-disable-next-line no-restricted-imports
+import { Platform, StyleSheet, TouchableOpacity as RNTouchableOpacity } from "react-native"
 import { Touchable, TouchableProps } from "react-native-gesture-handler"
 
 export type TouchableOpacityProps = Omit<TouchableProps, "ref">
@@ -17,6 +18,19 @@ export const TouchableOpacity = ({
     style,
     ...rest
 }: TouchableOpacityProps & Pick<TouchableProps, "ref">) => {
+    // The Reanimated bug is iOS-only; on Android the GH touchable fires taps when a scroll starts on it.
+    if (Platform.OS === "android")
+        return (
+            <RNTouchableOpacity
+                {...(rest as object)}
+                style={style}
+                disabled={disabled}
+                accessible={accessible}
+                accessibilityState={{ disabled, ...accessibilityState }}
+                activeOpacity={activeOpacity}
+            />
+        )
+
     const flatStyle = StyleSheet.flatten(style)
     const defaultOpacity = typeof flatStyle?.opacity === "number" ? flatStyle.opacity : 1
 
