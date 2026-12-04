@@ -9,7 +9,11 @@ import { PlatformUtils } from "~Utils"
  */
 const triggerNotification = async ({ level }: { level: "Success" | "Warning" | "Error" }) => {
     const _level = Haptics.NotificationFeedbackType[level]
-    await Haptics.notificationAsync(_level)
+    try {
+        await Haptics.notificationAsync(_level)
+    } catch {
+        // expo-haptics rejects on some Android builds; a missed buzz must not abort the caller's flow.
+    }
 }
 
 /**
@@ -21,7 +25,9 @@ const triggerNotification = async ({ level }: { level: "Success" | "Warning" | "
 const triggerImpact = async ({ level }: { level: "Light" | "Medium" | "Heavy" }) => {
     if (PlatformUtils.isIOS()) {
         const _level = Haptics.ImpactFeedbackStyle[level]
-        await Haptics.impactAsync(_level)
+        try {
+            await Haptics.impactAsync(_level)
+        } catch {}
     }
 }
 
