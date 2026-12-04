@@ -1,4 +1,4 @@
-import { Pressable } from "react-native-gesture-handler"
+import { Pressable } from "~Components"
 import { MaterialTopTabBarProps } from "@react-navigation/material-top-tabs"
 import React from "react"
 import { StyleSheet, Text } from "react-native"

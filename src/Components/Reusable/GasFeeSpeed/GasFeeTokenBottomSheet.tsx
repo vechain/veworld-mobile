@@ -1,4 +1,4 @@
-import { Pressable } from "react-native-gesture-handler"
+import { Pressable } from "~Components"
 import { BottomSheetModal } from "@gorhom/bottom-sheet"
 import React, { forwardRef, useCallback, useMemo, useState } from "react"
 import { StyleSheet } from "react-native"

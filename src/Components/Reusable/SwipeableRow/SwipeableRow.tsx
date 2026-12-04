@@ -1,6 +1,5 @@
-import { Pressable } from "react-native-gesture-handler"
 import React, { MutableRefObject, ReactNode, useCallback } from "react"
-import { BaseView } from "~Components"
+import { Pressable, BaseView } from "~Components"
 import SwipeableItem, { OpenDirection, SwipeableItemImperativeRef } from "react-native-swipeable-item"
 import { DeleteUnderlay } from "../DeleteUnderlay"
 import { StyleSheet } from "react-native"

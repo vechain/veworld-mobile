@@ -1,4 +1,4 @@
-import { Pressable } from "react-native-gesture-handler"
+import { Pressable } from "./Pressable"
 import React, { useCallback } from "react"
 import { StyleSheet } from "react-native"
 import Animated, { interpolate, interpolateColor, useAnimatedStyle, withTiming } from "react-native-reanimated"
