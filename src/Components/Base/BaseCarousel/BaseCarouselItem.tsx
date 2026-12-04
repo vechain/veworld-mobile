@@ -1,4 +1,4 @@
-import { Pressable } from "react-native-gesture-handler"
+import { Pressable } from "../Pressable"
 import { TouchableOpacity } from "../TouchableOpacity"
 import { useNavigation } from "@react-navigation/native"
 import React, { useCallback } from "react"

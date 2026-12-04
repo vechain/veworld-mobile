@@ -1,8 +1,8 @@
 const touchables = ["TouchableOpacity", "TouchableHighlight", "TouchableWithoutFeedback", "Pressable"]
 const touchablesMessage =
-    "Touchables drop taps inside Reanimated transforms on iOS; use TouchableOpacity from ~Components or " +
-    "Pressable from react-native-gesture-handler."
+    "Touchables drop taps inside Reanimated transforms on iOS; use TouchableOpacity or Pressable from ~Components."
 const modalMessage = "Modal hides Gesture Handler touches on Android; use Modal from ~Components."
+const ghPressableMessage = "Fires onPress when a scroll starts on it on Android; use Pressable from ~Components."
 
 module.exports = {
     root: true,
@@ -39,6 +39,11 @@ module.exports = {
                                 message: `${touchablesMessage} ${modalMessage}`,
                             },
                             { name: "@gorhom/bottom-sheet", importNames: touchables, message: touchablesMessage },
+                            {
+                                name: "react-native-gesture-handler",
+                                importNames: ["Pressable"],
+                                message: ghPressableMessage,
+                            },
                         ],
                     },
                 ],

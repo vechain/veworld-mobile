@@ -1,9 +1,8 @@
-import { Pressable } from "react-native-gesture-handler"
 import { StyleSheet, Text, View } from "react-native"
 import React, { useCallback } from "react"
 import { ColorThemeType } from "~Constants"
 import { useThemedStyles } from "~Hooks"
-import { Icon } from "~Components"
+import { Pressable, Icon } from "~Components"
 import FontUtils from "~Utils/FontUtils"
 
 const numPad = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "blank", "0", "canc"]

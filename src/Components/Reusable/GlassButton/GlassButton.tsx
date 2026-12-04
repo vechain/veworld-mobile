@@ -1,7 +1,6 @@
-import { Pressable } from "react-native-gesture-handler"
 import React, { useCallback, useMemo, useState } from "react"
 import { StyleSheet } from "react-native"
-import { BaseIcon, BaseText, BaseView } from "~Components"
+import { Pressable, BaseIcon, BaseText, BaseView } from "~Components"
 import { COLORS, TFonts } from "~Constants"
 import { useThemedStyles } from "~Hooks"
 import { IconKey } from "~Model"
