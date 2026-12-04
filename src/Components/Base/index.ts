@@ -1,5 +1,6 @@
 export * from "./BaseView"
 export * from "./TouchableOpacity"
+export * from "./Pressable"
 export * from "./Modal"
 export * from "./BaseSpacer"
 export * from "./BaseText"

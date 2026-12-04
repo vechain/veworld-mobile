@@ -1,4 +1,4 @@
-import { Pressable } from "react-native-gesture-handler"
+import { Pressable } from "~Components"
 import React, { useMemo } from "react"
 import { StyleSheet } from "react-native"
 import { BaseIcon, BaseText } from "~Components/Base"

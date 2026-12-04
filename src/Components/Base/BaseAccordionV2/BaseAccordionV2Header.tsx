@@ -1,4 +1,5 @@
-import { Pressable, PressableProps } from "react-native-gesture-handler"
+import { PressableProps } from "react-native-gesture-handler"
+import { Pressable } from "../Pressable"
 import React, { useCallback } from "react"
 import { StyleProp, StyleSheet, ViewStyle } from "react-native"
 import { useThemedStyles } from "~Hooks"
