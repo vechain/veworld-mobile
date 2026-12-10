@@ -290,7 +290,7 @@
     "d3-color": "3.1.0",
     "cross-spawn": "^6.0.6",
     "elliptic": "^6.6.0",
-    "ethers/@ethersproject/providers/ws": "^7.5.11",
+    "ethers/@ethersproject/providers/ws": "^8.0.0",
     "**/ethers/ws": "^8.21.0",
     "**/viem/ws": "^8.21.0",
     "**/isows/ws": "^8.21.0",
