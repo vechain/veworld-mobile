@@ -889,7 +889,7 @@
 					"\"${PODS_ROOT}/Headers/Public/hermes-engine\"",
 				);
 				INFOPLIST_FILE = veworld/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = VeWorld;
+				INFOPLIST_KEY_CFBundleDisplayName = "VeWorld Web3";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -927,7 +927,7 @@
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = RKZMX8AZ6P;
 				INFOPLIST_FILE = veworld/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = VeWorld;
+				INFOPLIST_KEY_CFBundleDisplayName = "VeWorld Web3";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
