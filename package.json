@@ -54,6 +54,7 @@
     "@craftzdog/react-native-buffer": "^6.1.2",
     "@ethersproject/json-wallets": "5",
     "@ethersproject/shims": "^5.8.0",
+    "@expo/vector-icons": "14.0.4",
     "@gorhom/bottom-sheet": "5.2.14",
     "@klarna/react-native-vector-drawable": "^0.5.1",
     "@ledgerhq/react-native-hw-transport-ble": "^6.33.4",
@@ -96,7 +97,7 @@
     "aes-js": "3",
     "arweave": "1.13.7",
     "async-mutex": "^0.4.0",
-    "axios": "1.20.0",
+    "axios": "1.22.0",
     "basil-ws-flipper": "^1.0.0",
     "buffer": "^6.0.3",
     "crypto-js": "^4.2.0",
@@ -288,14 +289,18 @@
     "browserify-sign": "4.2.2",
     "semver": "7.5.4",
     "d3-color": "3.1.0",
-    "cross-spawn": "^6.0.6",
+    "cross-spawn": "^6.0.8",
     "elliptic": "^6.6.0",
     "ethers/@ethersproject/providers/ws": "^7.5.11",
     "**/ethers/ws": "^8.21.0",
     "**/viem/ws": "^8.21.0",
     "**/isows/ws": "^8.21.0",
-    "@vechain/connex-driver/axios": "0.34.0",
-    "@walletconnect/types": "2.15.2"
+    "@vechain/connex-driver/axios": "0.36.0",
+    "@walletconnect/types": "2.15.2",
+    "**/react-native-ble-plx/expo": "~58.0.14",
+    "**/react-native-ble-plx/@expo/config-plugins": "~58.0.9",
+    "**/react-native-bootsplash/sharp": "^0.35.5",
+    "tmp": "^0.2.6"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
