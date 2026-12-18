@@ -1,15 +1,13 @@
 import React, { RefObject, useCallback } from "react"
-import { BaseSpacer, BaseText, BaseTouchableBox, BaseView, BaseBottomSheet, BaseIcon } from "~Components/Base"
+import { BaseText, BaseTouchableBox, BaseView, BaseBottomSheet, BaseIcon } from "~Components/Base"
 import { Locales, useI18nContext } from "~i18n"
 import { useBottomSheetModal } from "~Hooks/useBottomSheet"
 import { useThemedStyles } from "~Hooks/useTheme"
 import { StyleSheet } from "react-native"
-import { BottomSheetFlatList, BottomSheetModal } from "@gorhom/bottom-sheet"
+import { BottomSheetModal } from "@gorhom/bottom-sheet"
 import { languages } from "~Model"
 import { COLORS, ColorThemeType } from "~Constants"
-import { NestableScrollContainer } from "react-native-draggable-flatlist"
 import { selectLanguage, setLanguage, useAppDispatch, useAppSelector } from "~Storage/Redux"
-import { LinearTransition } from "react-native-reanimated"
 
 type Props = { bsRef: RefObject<BottomSheetModal> }
 
@@ -30,75 +28,58 @@ export const SelectLanguageBottomSheet = ({ bsRef }: Props) => {
         [onClose, setLocale, dispatch],
     )
 
-    const languagesListSeparator = useCallback(() => <BaseSpacer height={8} />, [])
-
     return (
         <BaseBottomSheet
             dynamicHeight
             ref={ref}
             enableContentPanningGesture={false}
-            scrollable={false}
+            stickyIndices={[0]}
             backgroundStyle={styles.background}>
-            <NestableScrollContainer bounces={false} showsVerticalScrollIndicator={false} stickyHeaderIndices={[0]}>
-                <BaseView
-                    bg={theme.isDark ? COLORS.DARK_PURPLE : theme.colors.background}
-                    flexDirection="column"
-                    justifyContent="space-between"
-                    w={100}
-                    alignItems="flex-start"
-                    pb={24}
-                    gap={8}>
-                    <BaseView flexDirection="row" alignItems="flex-start" gap={12}>
-                        <BaseIcon
-                            name="icon-globe"
-                            size={20}
-                            color={theme.isDark ? COLORS.WHITE : COLORS.PRIMARY_900}
-                        />
-                        <BaseText typographyFont="subTitleSemiBold">{LL.SB_SELECT_LANGUAGE()}</BaseText>
-                    </BaseView>
-                    <BaseText typographyFont="bodyMedium" color={theme.isDark ? COLORS.GREY_300 : COLORS.GREY_600}>
-                        {LL.SB_SELECT_LANGUAGE_DESC()}
-                    </BaseText>
+            <BaseView
+                bg={theme.isDark ? COLORS.DARK_PURPLE : theme.colors.background}
+                flexDirection="column"
+                justifyContent="space-between"
+                w={100}
+                alignItems="flex-start"
+                pb={24}
+                gap={8}>
+                <BaseView flexDirection="row" alignItems="flex-start" gap={12}>
+                    <BaseIcon name="icon-globe" size={20} color={theme.isDark ? COLORS.WHITE : COLORS.PRIMARY_900} />
+                    <BaseText typographyFont="subTitleSemiBold">{LL.SB_SELECT_LANGUAGE()}</BaseText>
                 </BaseView>
-                <BottomSheetFlatList
-                    data={languages}
-                    keyExtractor={({ code }) => code}
-                    ItemSeparatorComponent={languagesListSeparator}
-                    layout={LinearTransition}
-                    renderItem={({ item }) => {
-                        const isSelected = item.code === selectedLanguage
+                <BaseText typographyFont="bodyMedium" color={theme.isDark ? COLORS.GREY_300 : COLORS.GREY_600}>
+                    {LL.SB_SELECT_LANGUAGE_DESC()}
+                </BaseText>
+            </BaseView>
+            {languages.map((item, index) => {
+                const isSelected = item.code === selectedLanguage
 
-                        return (
-                            <BaseTouchableBox
-                                haptics="Light"
-                                action={() => {
-                                    handleSelectLanguage(item.code as Locales)
-                                }}
-                                containerStyle={styles.languageContainer}
-                                innerContainerStyle={[
-                                    styles.innerContainer,
-                                    isSelected && styles.selectedInnerContainer,
-                                ]}>
-                                <BaseText
-                                    numberOfLines={1}
-                                    typographyFont={isSelected ? "bodySemiBold" : "body"}
-                                    color={theme.isDark ? COLORS.GREY_100 : COLORS.GREY_600}
-                                    style={isSelected && styles.selectedItem}>
-                                    {item.name}
-                                </BaseText>
-                                {isSelected && (
-                                    <BaseIcon
-                                        name="icon-check"
-                                        color={theme.isDark ? COLORS.LIME_GREEN : COLORS.PURPLE}
-                                        size={24}
-                                    />
-                                )}
-                            </BaseTouchableBox>
-                        )
-                    }}
-                    showsVerticalScrollIndicator={false}
-                />
-            </NestableScrollContainer>
+                return (
+                    <BaseTouchableBox
+                        key={item.code}
+                        haptics="Light"
+                        action={() => {
+                            handleSelectLanguage(item.code as Locales)
+                        }}
+                        containerStyle={[styles.languageContainer, index > 0 && styles.languageSpacing]}
+                        innerContainerStyle={[styles.innerContainer, isSelected && styles.selectedInnerContainer]}>
+                        <BaseText
+                            numberOfLines={1}
+                            typographyFont={isSelected ? "bodySemiBold" : "body"}
+                            color={theme.isDark ? COLORS.GREY_100 : COLORS.GREY_600}
+                            style={isSelected && styles.selectedItem}>
+                            {item.name}
+                        </BaseText>
+                        {isSelected && (
+                            <BaseIcon
+                                name="icon-check"
+                                color={theme.isDark ? COLORS.LIME_GREEN : COLORS.PURPLE}
+                                size={24}
+                            />
+                        )}
+                    </BaseTouchableBox>
+                )
+            })}
         </BaseBottomSheet>
     )
 }
@@ -124,8 +105,8 @@ const baseStyles = (theme: ColorThemeType) =>
             borderWidth: 2,
             borderColor: theme.isDark ? COLORS.LIME_GREEN : COLORS.PURPLE,
         },
-        list: {
-            height: "95%",
+        languageSpacing: {
+            marginTop: 8,
         },
         selectedItem: {
             color: theme.isDark ? COLORS.LIME_GREEN : COLORS.PURPLE,
