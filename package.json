@@ -287,7 +287,7 @@
   "resolutions": {
     "**/@types/react": "19.3.0",
     "browserify-sign": "4.2.2",
-    "semver": "7.5.4",
+    "semver": "7.8.6",
     "d3-color": "3.1.0",
     "cross-spawn": "^6.0.8",
     "elliptic": "^6.6.0",
