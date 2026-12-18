@@ -42,6 +42,14 @@ subprojects {
             project.android.defaultConfig.minSdkVersion = 24
             project.android.defaultConfig.minSdkVersion = 24
         }
+        // The app's CMake already wraps its compiles in ccache when it is on PATH.
+        def launcher = System.getenv("ANDROID_LIBRARY_COMPILER_LAUNCHER")
+        if (launcher && project.plugins.hasPlugin("com.android.library")) {
+            project.android.defaultConfig.externalNativeBuild.cmake.arguments(
+                "-DCMAKE_C_COMPILER_LAUNCHER=${launcher}",
+                "-DCMAKE_CXX_COMPILER_LAUNCHER=${launcher}"
+            )
+        }
     }
 }
 

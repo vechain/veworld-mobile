@@ -24,6 +24,11 @@ jobs:
         permissions:
             actions: write
             contents: read
+        env:
+            ANDROID_LIBRARY_COMPILER_LAUNCHER: ccache
+            # The NDK is downloaded on every run, so its mtime can't identify the compiler.
+            CCACHE_COMPILERCHECK: content
+            CCACHE_MAXSIZE: 3G
 
         steps:
             - name: Checkout repository
@@ -56,6 +61,22 @@ jobs:
                   cache: gradle
                   distribution: "zulu"
                   java-version: "17"
+
+            # Native code all comes from node_modules, so it only changes with the lockfile or patches.
+            - name: Restore ccache
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: ~/.ccache
+                  key: ccache-android-${{ hashFiles('yarn.lock', 'patches/**', 'android/build.gradle', 'android/gradle.properties') }}
+                  restore-keys: ccache-android-
+
+            - name: Install ccache
+              run: |
+                  sudo apt-get update -qq
+                  sudo apt-get install -y -qq ccache
+                  export CCACHE_DIR="$HOME/.ccache"
+                  echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
+                  ccache --zero-stats
 
             # Install sentry properties
             - name: Sentry properties
@@ -129,6 +150,9 @@ jobs:
               env:
                 INPUTS_VERSION: ${{inputs.version}}
                 SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+            - name: ccache stats
+              run: ccache --show-stats
 
             - name: Artifact apk
               id: upload

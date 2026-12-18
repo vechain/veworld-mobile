@@ -74,7 +74,6 @@ jobs:
 
     release-android:
       uses: ./.github/workflows/release-andorid.yaml
-      needs: release-ios
+      needs: check-merged-pr
+      if: needs.check-merged-pr.outputs.should_release == 'true'
       secrets: inherit
-      with:
-        version: ${{ needs.release-ios.outputs.version }}
