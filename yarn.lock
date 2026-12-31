@@ -17259,10 +17259,10 @@ write-file-atomic@^5.0.1:
     imurmurhash "^0.1.4"
     signal-exit "^4.0.1"
 
-ws@8.17.1, ws@8.18.1, ws@8.21.0, ws@^8.12.1, ws@^8.17.1, ws@^8.18.0, ws@^8.21.0:
-  version "8.23.2"
-  resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.2.tgz#89f3d8190079bc1ee97e093d4c8954feb5df523b"
-  integrity sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==
+ws@8.17.1, ws@8.18.1, ws@8.21.0, ws@^8.21.0:
+  version "8.23.4"
+  resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.4.tgz#b941c4bfdb8c3c2388b522115b31de6044acc734"
+  integrity sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==
 
 ws@8.18.0, ws@^7, ws@^7.1.0, ws@^7.5.1, ws@^7.5.10, ws@^7.5.11:
   version "7.5.15"
@@ -17275,6 +17275,11 @@ ws@^6.2.3:
   integrity sha512-SolPsiko+jBNoffGCO0sb5KE1rXGncfXkkOidSIhbxEFt6BU5eNskEHq6SLHM6bhLHYO38k9ZV8c82N3aAXZCw==
   dependencies:
     async-limiter "~1.0.0"
+
+ws@^8.12.1, ws@^8.17.1, ws@^8.18.0:
+  version "8.23.2"
+  resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.2.tgz#89f3d8190079bc1ee97e093d4c8954feb5df523b"
+  integrity sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==
 
 xcode@^3.0.1:
   version "3.0.1"
